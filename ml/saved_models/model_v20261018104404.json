@@ -1,0 +1,209 @@
+{
+  "version": "v20261018104404",
+  "trained_at": "2026-10-18T10:44:06.425654+00:00",
+  "selected_model": "linear_regression",
+  "selection_rule": "lowest validation MAE among the ML models (the persistence baseline is for comparison only)",
+  "target": "target_tmax_next_day",
+  "target_description": "Next-day maximum temperature (\u00b0C)",
+  "horizon_days": 1,
+  "unit": "\u00b0C",
+  "feature_version": "1",
+  "feature_columns": [
+    "tmax_t",
+    "tmax_lag1",
+    "tmax_lag2",
+    "tmax_lag3",
+    "tmax_lag7",
+    "tmin_t",
+    "tmin_lag1",
+    "tmax_roll3",
+    "tmax_roll7",
+    "humidity_t",
+    "precip_t",
+    "precip_roll3",
+    "wind_t",
+    "pressure_t",
+    "pressure_change_1d",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "locations": [
+    1
+  ],
+  "dataset_range": [
+    "2025-01-08",
+    "2026-10-08"
+  ],
+  "splits": {
+    "method": "chronological; purge gap of one day before each boundary; no shuffling",
+    "train": [
+      "2025-01-08",
+      "2026-03-29"
+    ],
+    "validation": [
+      "2026-03-31",
+      "2026-07-03"
+    ],
+    "test": [
+      "2026-07-05",
+      "2026-10-08"
+    ],
+    "n_train": 446,
+    "n_validation": 95,
+    "n_test": 96,
+    "final_model_fitted_on": "train + validation"
+  },
+  "metrics": {
+    "validation": {
+      "persistence_baseline": {
+        "mae": 1.0789473684210522,
+        "rmse": 1.517234326002414,
+        "r2": 0.8349695080974406,
+        "n": 95
+      },
+      "linear_regression": {
+        "mae": 1.080558397834846,
+        "rmse": 1.4742700779841078,
+        "r2": 0.8441836678223574,
+        "n": 95
+      },
+      "random_forest": {
+        "mae": 1.1130880133414327,
+        "rmse": 1.5293215018854514,
+        "r2": 0.8323295753854757,
+        "n": 95
+      },
+      "gradient_boosting": {
+        "mae": 1.1365646728173366,
+        "rmse": 1.518178910811277,
+        "r2": 0.8347639580149725,
+        "n": 95
+      }
+    },
+    "test": {
+      "persistence_baseline": {
+        "mae": 0.7052083333333332,
+        "rmse": 0.9228014412645877,
+        "r2": 0.8083886604565516,
+        "n": 96
+      },
+      "linear_regression": {
+        "mae": 0.739658694964616,
+        "rmse": 0.9032611571361504,
+        "r2": 0.8164174710817891,
+        "n": 96
+      },
+      "random_forest": {
+        "mae": 0.8239646233588945,
+        "rmse": 1.0109323518009283,
+        "r2": 0.7700418168123804,
+        "n": 96
+      },
+      "gradient_boosting": {
+        "mae": 0.8515381017571148,
+        "rmse": 1.0592195155584578,
+        "r2": 0.7475492726215458,
+        "n": 96
+      }
+    }
+  },
+  "beats_baseline_on_test": false,
+  "interval": {
+    "level": 0.8,
+    "lower_offset": -1.9691930825665431,
+    "upper_offset": 1.7555123778659,
+    "method": "empirical quantiles of the selected model's validation errors",
+    "n_validation": 95,
+    "test_coverage": 0.9479166666666666
+  },
+  "feature_effects": {
+    "kind": "standardised_linear_coefficient",
+    "values": {
+      "tmax_t": 3.2849125925126974,
+      "tmax_lag1": -0.4657986421326586,
+      "tmax_lag2": 0.09041508129220421,
+      "tmax_lag3": 0.5864581730880011,
+      "tmax_lag7": 0.318369466441549,
+      "tmin_t": 0.10678495137820933,
+      "tmin_lag1": 0.08827853083202934,
+      "tmax_roll3": 0.9832265497867824,
+      "tmax_roll7": -0.937337042624385,
+      "humidity_t": -0.3703479629520345,
+      "precip_t": -0.06944513257240036,
+      "precip_roll3": 0.061460522647669026,
+      "wind_t": -0.10070640573452101,
+      "pressure_t": 0.053192177805535264,
+      "pressure_change_1d": 0.09612453161225216,
+      "doy_sin": 0.10314563445312226,
+      "doy_cos": -0.09244744814842941
+    }
+  },
+  "data_quality": {
+    "rows_in": 647,
+    "duplicates_removed": 0,
+    "out_of_range_values": {
+      "tmax_c": 0,
+      "tmin_c": 0,
+      "tmean_c": 0,
+      "humidity_pct": 0,
+      "precip_mm": 0,
+      "wind_kmh": 0,
+      "pressure_hpa": 0
+    },
+    "inconsistent_tmin_gt_tmax": 0,
+    "missing_by_column": {
+      "tmax_c": 0,
+      "tmin_c": 0,
+      "tmean_c": 0,
+      "humidity_pct": 0,
+      "precip_mm": 0,
+      "wind_kmh": 0,
+      "pressure_hpa": 0
+    },
+    "extremes": {
+      "tmax_c": {
+        "min": 22.7,
+        "max": 41.0
+      },
+      "tmin_c": {
+        "min": 12.2,
+        "max": 25.9
+      },
+      "tmean_c": {
+        "min": 20.3,
+        "max": 32.4
+      },
+      "humidity_pct": {
+        "min": 18.0,
+        "max": 93.8
+      },
+      "precip_mm": {
+        "min": 0.0,
+        "max": 74.9
+      },
+      "wind_kmh": {
+        "min": 3.1,
+        "max": 26.4
+      },
+      "pressure_hpa": {
+        "min": 939.3,
+        "max": 955.0
+      }
+    },
+    "rows_with_features_before_dropping": 647,
+    "rows_used_after_dropping_incomplete": 639
+  },
+  "limitations": [
+    "Predicts only the next day's maximum temperature; it is not a long-range forecast.",
+    "Small statistical model trained on a limited set of cities and years; operational weather models are more accurate.",
+    "Training uses archive data, while recent inputs at prediction time come from a different Open-Meteo product.",
+    "One model is shared across cities; it has no explicit location feature."
+  ],
+  "environment": {
+    "python": "3.14.7",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3"
+  },
+  "model_file": "model_v20261018104404.joblib"
+}
